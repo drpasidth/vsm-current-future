@@ -23,10 +23,22 @@ the future state's benefits.
 
 ## Install
 
-### Windows (release zip)
+### Windows (release zip: `vsm-react-win-x64.zip`)
 
-If you have `vsm-react-win-x64.zip`, unzip it and double-click `install.bat`.
-It checks for Node.js, installs the packages (`npm ci`, or `npm install` if there is no lock file), and builds the app to confirm the install works.
+The zip contains the app source plus two launchers, `install.bat` and `run.bat`. It does not include `node_modules`, so you run the installer once on each PC.
+
+1. Install **Node.js LTS** from https://nodejs.org if it is not already installed.
+2. Unzip `vsm-react-win-x64.zip` into a folder with a short path and no spaces, for example `C:\vsm-react`. Do not run it from inside the zip viewer.
+3. Open the folder and double-click **`install.bat`**. A console window shows:
+   - `[OK] Node.js ... found`
+   - `[1/2]` installing packages (`npm ci`, or `npm install` if there is no lock file)
+   - `[2/2]` building the app
+   - `Installation complete.`
+
+   Press any key to close the window. If it shows `[ERROR]`, read the message above it. The usual cause is that Node.js is missing or the PC has no internet access for the package download.
+4. Start the app with **`run.bat`** (see Launch below).
+
+You only need to run `install.bat` again if you move the folder or replace the app files.
 
 ### Any system (command line)
 
@@ -40,7 +52,9 @@ npm run build        # optional: checks that the build works
 
 ### Windows
 
-From the release zip, double-click `run.bat`. To use a specific port, run `run.bat 4000` from a terminal.
+From the release zip, double-click **`run.bat`** in the app folder. A console window stays open while the app runs, and the address to open is shown in it (usually `http://localhost:5173`). Keep that window open while you work, and close it or press `Ctrl+C` to stop the app.
+
+To use a different port, open a terminal in the folder and run `run.bat 4000`. If `run.bat` says `node_modules not found`, run `install.bat` first.
 
 ### Any system
 
