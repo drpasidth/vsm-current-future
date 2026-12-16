@@ -83,6 +83,46 @@ npm run build
 npm run preview
 ```
 
+## Changing the port
+
+The app uses port **5173** by default. If that port is busy, Vite will normally pick the next free one and show it in the console, but the `run.bat` launcher uses a fixed port only if you give one. Choose one of these ways:
+
+**1. Per launch (no file edits), Windows:** open a Command Prompt in the app folder and run:
+
+```bat
+run.bat 4000
+```
+
+Then open **http://localhost:4000**.
+
+**2. Per launch, any system:**
+
+```bash
+npm run dev -- --port 4000
+```
+
+**3. Permanently, by editing the config file:** open `vite.config.js` in a text editor (Notepad is fine) and change it to:
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 4000,
+    strictPort: true,   // stop with an error instead of switching to another port
+  },
+});
+```
+
+Save the file and run `run.bat` (or `npm run dev`) again. The port in `run.bat 4000` overrides the value in this file.
+
+Notes:
+- Use a port number from 1024 to 65535 that no other program is using.
+- Changes to `vite.config.js` only take effect after you restart the app.
+- The release zip contains its own copy of `vite.config.js`. If you edit the copy in the zip's folder, that is the file that is used on that PC.
+
 ## Basic use
 
 1. Create a new project from the project list, using a sample or starting empty.
@@ -109,5 +149,5 @@ vsm-react/
 ## Troubleshooting
 
 - **`node` is not recognised:** install Node.js LTS, then close and reopen the terminal.
-- **Port already in use:** run `npm run dev -- --port 5174`.
+- **Port already in use:** run `run.bat 5174` (Windows) or `npm run dev -- --port 5174`. See [Changing the port](#changing-the-port).
 - **Saved projects missing on another PC:** browser storage is per computer and per browser. Use **Export JSON** on the old PC and import it on the new one.
