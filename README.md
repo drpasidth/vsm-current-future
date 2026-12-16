@@ -21,6 +21,17 @@ the future state's benefits.
 - **Node.js LTS** (version 18 or newer): https://nodejs.org
 - A modern browser (Chrome, Edge or Firefox)
 
+## Quick start from the zip (Windows)
+
+1. Download `release/vsm-react-win-x64.zip` from this repository.
+2. Right-click the zip → **Extract All…** → choose `C:\` (the folder becomes `C:\vsm-react`).
+   Make sure the folder contains `install.bat`, `run.bat`, `package.json` and `src\`.
+3. Double-click **`install.bat`** and wait for `Installation complete.` (needs Node.js LTS and internet access, once only).
+4. Double-click **`run.bat`**, then open **http://localhost:5173** in your browser.
+5. To stop the app, close the `run.bat` window.
+
+Details for each step are below.
+
 ## Install
 
 ### Windows (release zip: `vsm-react-win-x64.zip`)
